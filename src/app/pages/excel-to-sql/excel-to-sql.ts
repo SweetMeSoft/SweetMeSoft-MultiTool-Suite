@@ -13,6 +13,8 @@ export class ExcelToSql {
   excelSheets: ExcelSheet[] = [];
   selectedSheet: ExcelSheet | null = null;
   tableName: string = '';
+  sqlDialect: string = 'MySQL';
+  sqlDialects: string[] = ['MySQL', 'SQL Server', 'PostgreSQL', 'SQLite'];
   batchSize: number = 1000;
   treatEmptyAsNull: boolean = true;
   sqlResult: string = '';
@@ -92,7 +94,8 @@ export class ExcelToSql {
         this.selectedSheet.data, 
         this.tableName, 
         this.batchSize, 
-        this.treatEmptyAsNull
+        this.treatEmptyAsNull,
+        this.sqlDialect
       );
       console.log('SQL generado:', this.sqlResult);
     } else {
@@ -100,6 +103,12 @@ export class ExcelToSql {
       console.log('tableName válido:', !!this.tableName);
       console.log('selectedSheet válido:', !!this.selectedSheet);
       console.log('data válido:', !!(this.selectedSheet?.data && this.selectedSheet.data.length > 0));
+    }
+  }
+
+  onDialectChange() {
+    if (this.sqlResult) {
+      this.generateSQL();
     }
   }
 
